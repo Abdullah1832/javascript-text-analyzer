@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>JavaScript Text Analyzer</h1>
+
+    <label for="text">Enter The Text = </label>
+    <input type="text" id="text" />
+    <br /><br />
+    <button type="button" onclick="analyzes()">send the information</button>
+    <p id="result"></p>
+
+    <script>
+      function analyzes() {
+        let text = document.getElementById("text").value;
+        let numberOfWords = text.trim().split(/\s+/);
+        let numberOfLetters = text.replace(/[^a-zA-Z]/g, "");
+        let upper = (text.match(/[A-Z]/g) || []).length;
+        let lower = (text.match(/[a-z]/g) || []).length;
+        let totalLetters = numberOfLetters.length;
+        let upperPercent = totalLetters
+          ? ((upper / totalLetters) * 100).toFixed(2)
+          : 0;
+        let lowerPercent = totalLetters
+          ? ((lower / totalLetters) * 100).toFixed(2)
+          : 0;
+
+        let vowels = 0;
+        for (let ch of numberOfLetters.toUpperCase()) {
+          if ("AEIOU".includes(ch)) vowels++;
+        }
+        let consonants = numberOfLetters.length - vowels;
+
+        let numbers = text.match(/\d+/g);
+        let numberString = numbers.join(" - ");
+
+        let numArray = numbers ? numbers.map(Number) : [];
+        let minNumer = Math.min(...numArray);
+        let maxNumber = Math.max(...numArray);
+
+        document.getElementById("result").innerHTML =
+          "words : " +
+          numberOfWords.length +
+          "<br>" +
+          "<br>" +
+          " letters : " +
+          numberOfLetters.length +
+          "<br>" +
+          "<br>" +
+          "Uppercase : " +
+          upper +
+          " " +
+          "(" +
+          upperPercent +
+          "%" +
+          ")" +
+          "<br>" +
+          "<br>" +
+          "Lowercase : " +
+          lower +
+          " " +
+          "(" +
+          lowerPercent +
+          "%" +
+          ")" +
+          "<br>" +
+          "<br>" +
+          "consonants : " +
+          consonants +
+          "<br>" +
+          "<br>" +
+          "numbers : " +
+          numberString +
+          "<br>" +
+          "<br>" +
+          "min number : " +
+          minNumer +
+          "<br>" +
+          "<br>" +
+          "max number : " +
+          maxNumber;
+      }
+    </script>
+  </body>
+</html>
